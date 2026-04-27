@@ -1,0 +1,19 @@
+# Replace npbl.example.com with your real domain.
+#
+# This gives players one normal HTTPS link:
+# https://npbl.example.com/
+#
+# Caddy serves the client and proxies Pokemon Showdown's SockJS/WebSocket
+# traffic to the local battle server.
+
+npbl.example.com {
+	root * /Users/isaacvanorman/Desktop/SD Client
+
+	redir / /play.pokemonshowdown.com/league-client.html
+
+	handle /showdown/* {
+		reverse_proxy 127.0.0.1:8000
+	}
+
+	file_server
+}
